@@ -257,9 +257,72 @@ footer nav a:hover{color:var(--copper2)}
   .grade-sub,.fix p,.catbar .row span:last-child{color:#444}
   section{padding:12px 0}
 }
+
+/* ===== UI/UX upgrade ===== */
+:root{--panel2:#211b14;--shadow:0 24px 70px rgba(0,0,0,.34)}
+html{scroll-padding-top:96px}
+body{font-size:17.5px;background:linear-gradient(180deg,#14110d 0,var(--bg) 520px);padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wrap{max-width:1180px;padding-inline:clamp(18px,4vw,36px)}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:60;background:var(--copper2);color:var(--copper-ink);padding:12px 18px;border-radius:10px;font-weight:900}
+.skip:focus{top:12px}
+.mast{position:sticky;top:0;z-index:40;background:rgba(16,14,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 0 12px;gap:20px}
+.anchor-nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.anchor-nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:15px;padding:11px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.anchor-nav a:hover{background:#241c13;color:var(--copper2)}
+.mast a.site{white-space:nowrap}
+.hero{padding:76px 0 68px;gap:64px}
+h1{font-size:clamp(42px,6vw,70px)}
+.lede{font-size:20px;line-height:1.7}
+.btn{min-height:58px;padding:15px 30px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.btn-paper{background:var(--ink);border-color:var(--ink);color:#1c1308}
+.btn-paper:hover{background:#fff7e8;border-color:#fff7e8}
+.dial-fig{border:1px solid var(--line);border-radius:28px;padding:28px 22px 20px;background:linear-gradient(160deg,#1e1912,#130f0c);box-shadow:var(--shadow)}
+.facts b{font-size:38px}
+section{padding:84px 0;scroll-margin-top:84px}
+.sec-head h2{letter-spacing:-.015em}
+.console,.stage{box-shadow:var(--shadow)}
+.console{border-radius:26px}
+.pc{min-height:132px}
+.pc:hover{border-color:var(--line2)}
+.ctl,.trigger{min-height:48px}
+.opt{min-height:70px;border-radius:16px}
+.opt:hover{background:#201910}
+.stage{border-radius:26px}
+.incident-cta{margin-top:16px;padding-top:16px;border-top:1px solid rgba(239,193,132,.25)}
+.incident-cta p{margin:0 0 12px!important;color:var(--ink)!important;font-weight:700}
+.incident-cta button{width:100%;background:var(--copper);color:var(--copper-ink);border:0;border-radius:999px;padding:13px 18px;font-weight:900;min-height:50px;font-size:16px}
+.incident-cta button:hover{background:var(--copper2)}
+.result-card{margin-top:28px;border:1px solid #57401f;border-radius:20px;padding:24px;background:linear-gradient(135deg,#28200f,#17130f 65%);display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.result-card .big{font-family:var(--serif);font-size:58px;font-weight:900;line-height:1;color:var(--copper2)}
+.result-card h4{margin:0 0 5px;font-size:19px}
+.result-card p{margin:0;color:var(--muted);font-size:15px}
+.copy-result{background:var(--ink);color:#1c1308;border:0;border-radius:999px;padding:13px 22px;font-weight:900;min-height:50px;white-space:nowrap}
+.copy-status{font-size:13px;color:var(--good);font-weight:800;min-height:1.4em;margin-top:6px;text-align:center}
+.offer-row.flag{box-shadow:var(--shadow)}
+summary{min-height:60px}
+.portfolio{border-top:1px solid var(--line);padding:34px 0 8px}
+.portfolio h2{font-size:24px;margin-bottom:16px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.portfolio-grid a{display:block;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);background:var(--panel);min-height:96px}
+.portfolio-grid a:hover{border-color:var(--copper)}
+.portfolio-grid b{font-family:var(--serif);font-size:20px;display:block}
+.portfolio-grid span{color:var(--faint);font-size:13.5px;font-weight:700}
+.wa-float{padding:11px 17px;min-height:48px;font-size:15px}
+@media(max-width:980px){.mast a.site{display:none}.portfolio-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+ html{scroll-padding-top:132px}section{scroll-margin-top:124px;padding:60px 0}
+ .mast{align-items:flex-start;flex-direction:column;gap:6px;padding:12px 0 8px}
+ .anchor-nav{width:100%;justify-content:space-between;gap:0}
+ .anchor-nav a{padding:9px 8px;font-size:14px}
+ .hero{padding-top:42px}.result-card{grid-template-columns:auto 1fr}.result-card .copy-wrap{grid-column:1/-1}.copy-result{width:100%}
+ .wa-float{inset-inline-start:auto;inset-inline-end:14px;width:auto}
+ .portfolio-grid{grid-template-columns:1fr 1fr;gap:9px}.portfolio-grid a{padding:14px;min-height:86px}
+}
+@media(max-width:380px){.portfolio-grid{grid-template-columns:1fr}.brand span span{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#demo">דלג להדגמה</a>
 <div class="wrap">
 
 <header class="mast">
@@ -270,6 +333,7 @@ footer nav a:hover{color:var(--copper2)}
     </svg>
     <span style="margin:0"><b>מגן</b><span>מרכז שליטה · IT עם סוכן AI</span></span>
   </a>
+  <nav class="anchor-nav" aria-label="ניווט בעמוד"><a href="#demo">הדגמה חיה</a><a href="#assessment">מבחן מוכנות</a><a href="#offer">מחירים</a><a href="#faq">שאלות</a></nav>
   <a class="site" href="https://muse.ai/s/michael-fedorovsky-it-services-xaxh83a5xq3xaxhs/XLgbxwc9JKVgCbw125n8IpfXABGg7qLVxBjzwE5H1yw">לשירותי ה־IT של מיכאל ←</a>
 </header>
 
@@ -282,7 +346,7 @@ footer nav a:hover{color:var(--copper2)}
       <p class="lede">עדכונים, דרייברים, גיבויים, דיסקים ואיומים — מטופלים בשוטף על ידי סוכן AI, בפיקוח של מומחה System Administrator ו־DevOps. צפה בהדגמה, הפעל תקלה בעצמך, וראה איך המרכז מגיב. אחר כך בדוק את מוכנות העסק שלך בחינם.</p>
       <div class="cta-row">
         <a class="btn" href="#demo">צפה בהדגמה חיה</a>
-        <button class="btn ghost" id="startHero" type="button">בדוק מוכנות חינם</button>
+        <button class="btn btn-paper" id="startHero" type="button">בדוק מוכנות חינם</button>
       </div>
       <p class="trust"><b>ביקורת ראשונה חינם</b> · בלי הרשמה · בלי התחייבות · התשובות נשארות בדפדפן שלך</p>
       <p class="byline">נבנה על ידי <b>מיכאל פדורובסקי</b>, System Administrator ומומחה DevOps ואוטומציה — אותו אדם שיטפל במחשבים שלך אם תבחר להמשיך. בלי מוקד, בלי נציג מכירות.</p>
@@ -502,8 +566,16 @@ footer nav a:hover{color:var(--copper2)}
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20%D7%94%D7%97%D7%99%D7%A0%D7%9E%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%92%D7%9F">ביקורת חינמית בוואטסאפ</a>
   </div>
 </main>
-<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9F" aria-label="שלח הודעת וואטסאפ למיכאל"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5c0 4 3 7 7 7l1-2-3-1.5-1.5 1a6 6 0 0 1-2.5-2.5l1-1.5L9 6.5l-.5 2Z" fill="currentColor"/></svg>וואטסאפ למיכאל</a>
+<a class="wa-float" hidden target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9F" aria-label="שלח הודעת וואטסאפ למיכאל"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5c0 4 3 7 7 7l1-2-3-1.5-1.5 1a6 6 0 0 1-2.5-2.5l1-1.5L9 6.5l-.5 2Z" fill="currentColor"/></svg>וואטסאפ למיכאל</a>
 
+<section class="portfolio" aria-label="עוד עבודות של מיכאל">
+<h2>עוד מערכות שבנה מיכאל</h2>
+<div class="portfolio-grid">
+<a href="https://muse.ai/s/michael-fedorovsky-it-services-xaxh83a5xq3xaxhs/XLgbxwc9JKVgCbw125n8IpfXABGg7qLVxBjzwE5H1yw"><b>שירותי IT</b><span>האתר הראשי · טיפול וסוכן AI</span></a>
+<a href="https://muse.ai/s/forgeops-devops-dv83epxsxkd27/pk_Ik2ofoehg2V_QPa7ELhKL3l26NNacqIxKzZnR6Xo"><b>ForgeOps</b><span>DevOps · CI/CD וניטור</span></a>
+<a href="https://muse.ai/s/sentinel-cyber-security-rxy83etxtl8xk1/MdQl69JXZDe8XXCkidDjSueGmu0ktuJEagQ2IZ-DK2A"><b>Sentinel</b><span>סייבר · מרכז אבטחה SOC</span></a>
+<a href="https://muse.ai/s/shieldpipe-devsecops-txi83erwxi1xoxx/fT78w9dUuVnpfSG9qh05fCqE0tpH7iSZoJAKsj-YVcM"><b>ShieldPipe</b><span>DevSecOps · פייפליין מאובטח</span></a>
+</div></section>
 <footer>
   <div class="who">
     <b>מיכאל פדורובסקי</b>
@@ -758,6 +830,7 @@ function showResult(){
         }).join("") + "</div>" +
       "<div><h3>"+(gaps.length?"מה לתקן, לפי הסדר":"אין פערים בתשובות")+"</h3>"+fixesHtml+"</div>" +
     "</div>" +
+    "<div class='result-card' aria-label='כרטיס התוצאה'><div class='big num'>"+score+"</div><div><h4>ציון המוכנות שלי במגן: "+score+"/100 · "+g.name+"</h4><p>"+(gaps.length?("התחום שהכי צריך חיזוק: <b>"+weakest.c.name+"</b> ("+weakest.p+"%)"):"לא נמצאו פערים בתשובות")+"</p></div><div class='copy-wrap'><button class='copy-result' id='copyResult' type='button'>העתק תוצאה</button><div class='copy-status' id='copyStatus' aria-live='polite'></div></div></div>" +
     "<div class='next-step'><div><h3>הצעד הבא: ביקורת חינמית של המחשבים עצמם</h3>" +
     "<p>השאלון מראה מה אתה יודע. הביקורת מראה מה באמת קורה במחשבים — עדכונים חסרים, גיבוי שלא רץ, גישה ששכחו לסגור. שולחים את הציון בוואטסאפ, ומיכאל חוזר אליך עם זמן לביקורת ותוכנית. בלי התחייבות.</p></div>" +
     "<div class='actions'><a class='btn' target='_blank' rel='noopener' href='"+waLink+"'>שלח את הציון בוואטסאפ</a>" +
@@ -770,6 +843,12 @@ function showResult(){
     $("assessment").scrollIntoView({behavior:"smooth"});
   });
 
+  $("copyResult").addEventListener("click", function(){
+    var text="ציון המוכנות שלי במגן: "+score+"/100 ("+g.name+")."+(gaps.length?" התחום שהכי צריך חיזוק: "+weakest.c.name+" ("+weakest.p+"%).":" לא נמצאו פערים בתשובות.");
+    function done(){$("copyStatus").textContent="הועתק ✓";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$("copyStatus").textContent=text;});}
+    else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){$("copyStatus").textContent=text;}t.remove();}
+  });
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   requestAnimationFrame(function(){
     $("ringArc").style.strokeDashoffset = C*(1-score/100);
@@ -866,6 +945,7 @@ function showResult(){
         p.score=s.final; p.state=""; p.status="טופל ובמעקב"; actions++;
         var card=$("activeIncident"); card.classList.add("resolved");
         $("incidentText").textContent=s.done; $("incidentBar").style.width="100%";
+        if(!card.querySelector(".incident-cta")){var cta=document.createElement("div");cta.className="incident-cta";cta.innerHTML="<p>ככה זה נראה בהדגמה. איך המחשבים של העסק שלך היו עומדים בזה?</p><button type='button'>בדוק את המוכנות שלך חינם — 3 דקות</button>";card.appendChild(cta);cta.querySelector("button").addEventListener("click",start);}
         log("<b>נסגר:</b> "+s.done); busy=false;
         document.querySelectorAll(".trigger").forEach(function(b){b.disabled=false;});
         render();
@@ -885,6 +965,8 @@ function showResult(){
   if(reduced){playing=false;$("playBtn").textContent="המשך";$("playBtn").setAttribute("aria-pressed","false");}
   schedule();
 })();
+/* floating WhatsApp: appears only after hero, compact */
+(function(){var w=document.querySelector(".wa-float");function u(){w.hidden=window.scrollY<=620;}window.addEventListener("scroll",u,{passive:true});u();})();
 </script>
 </body>
 </html>
