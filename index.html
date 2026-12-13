@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="מגן — מרכז שליטה: מחלקת IT עם סוכן AI ששומרת על מחשבי העסק. הדגמה חיה להמחשה, מבחן מוכנות חינם ב־18 שאלות, וביקורת חינמית." />
+<link rel="icon" href="data:," />
+<title>מגן — מרכז שליטה | מחלקת IT עם סוכן AI לעסקים קטנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100e0c; --bg2:#171410; --panel:#1b1712; --line:#322a20; --line2:#453a2a;
+  --ink:#f2eadc; --muted:#b8ab94; --faint:#8d7f68;
+  --copper:#d79a55; --copper2:#efc184; --copper-ink:#241505;
+  --good:#8fc08a; --mid:#e3c06a; --bad:#e08a5f; --worst:#dd6f5e;
+  --serif:"Frank Ruhl Libre",Georgia,serif; --sans:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;min-height:2rem;cursor:pointer}
+a{color:var(--copper2)}
+:focus-visible{outline:2px solid var(--copper2);outline-offset:3px;border-radius:4px}
+::selection{background:var(--copper);color:var(--copper-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:22px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:36px}
+.brand svg{flex:none}
+.brand b{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1}
+.brand span{display:block;font-size:12.5px;color:var(--faint);font-weight:600;margin-top:2px}
+.mast a.site{font-size:14.5px;font-weight:700;color:var(--muted);text-decoration:none;padding:8px 2px}
+.mast a.site:hover{color:var(--copper2)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:64px 0 56px}
+.eyebrow{color:var(--copper);font-weight:800;font-size:14px;margin:0 0 18px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--copper);vertical-align:middle;margin-inline-end:10px}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:900;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--copper2)}
+.lede{font-size:19px;color:var(--muted);max-width:34em;margin:22px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--copper);color:var(--copper-ink);
+  border:1px solid var(--copper);border-radius:999px;padding:14px 30px;font-size:17.5px;font-weight:800;text-decoration:none;min-height:54px;transition:background .18s,transform .18s}
+.btn:hover{background:var(--copper2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--copper);color:var(--copper2)}
+.trust{margin:18px 0 0;font-size:14.5px;color:var(--faint);font-weight:600}
+.trust b{color:var(--muted)}
+.byline{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);max-width:34em}
+.byline b{color:var(--ink)}
+.dial-fig{margin:0;text-align:center}
+.dial-fig svg{max-width:400px;width:100%;height:auto}
+.dial-fig figcaption{font-size:13.5px;color:var(--faint);margin-top:10px;font-weight:600}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.facts div{padding:20px 18px;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border-inline-start:0;padding-inline-start:0}
+.facts b{display:block;font-family:var(--serif);font-size:32px;font-weight:700;line-height:1;color:var(--copper2)}
+.facts span{font-size:14px;color:var(--muted);font-weight:600}
+
+/* ---------- assessment ---------- */
+section{padding:72px 0}
+.sec-head{max-width:38em;margin-bottom:36px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+.sec-head p{color:var(--muted);margin:14px 0 0;font-size:17.5px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4.5vw,48px)}
+.stage-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cat-label{color:var(--copper);font-weight:800;font-size:14.5px}
+.count{color:var(--faint);font-size:14px;font-weight:700}
+.bar{height:5px;background:#2a231a;border-radius:99px;overflow:hidden;margin-bottom:36px}
+.bar i{display:block;height:100%;width:0;background:var(--copper);border-radius:99px;transition:width .35s ease}
+.q-text{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.25;max-width:22em}
+.q-text:focus{outline:none}
+.q-why{color:var(--muted);margin:14px 0 0;max-width:36em;font-size:16px}
+.q-why b{color:var(--copper2)}
+.opts{display:grid;gap:12px;margin-top:32px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:right;background:var(--bg2);color:var(--ink);
+  border:1px solid var(--line2);border-radius:14px;padding:18px 20px;font-size:17px;font-weight:600;line-height:1.45;min-height:64px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--copper)}
+.opt .key{flex:none;width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:16px;color:var(--copper2)}
+.opt[aria-pressed="true"]{background:#2b2013;border-color:var(--copper)}
+.opt[aria-pressed="true"] .key{background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--muted);font-size:15.5px;font-weight:700;padding:10px 6px;min-height:44px}
+.back:hover{color:var(--copper2)}
+.back[disabled]{opacity:.35;cursor:default}
+.hint{font-size:13.5px;color:var(--faint)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:28px 0 34px}
+.intro-grid div{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.intro-grid b{font-family:var(--serif);color:var(--copper);font-size:17px;flex:none;width:1.6em}
+.intro-grid h3{font-size:18.5px;font-family:var(--sans);font-weight:800}
+.intro-grid p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+[hidden]{display:none!important}
+
+/* ---------- result ---------- */
+.result-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.ring{position:relative;width:210px;height:210px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .val b{font-family:var(--serif);font-size:72px;font-weight:900;line-height:1}
+.ring .val span{font-size:13px;color:var(--faint);font-weight:700}
+.grade{font-size:clamp(30px,4.4vw,46px);font-weight:900}
+.grade-sub{color:var(--muted);margin:14px 0 0;max-width:34em;font-size:17.5px}
+.result-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,64px);margin-top:52px;padding-top:44px;border-top:1px solid var(--line)}
+.result-grid h3{font-size:24px;margin-bottom:22px}
+.catbar{margin-bottom:20px}
+.catbar .row{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;font-weight:700;margin-bottom:7px}
+.catbar .row span:last-child{color:var(--muted)}
+.track{height:8px;background:#2a231a;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;width:0;transition:width .8s ease}
+.fix{display:grid;grid-template-columns:2.2em 1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fix:first-of-type{padding-top:2px}
+.fix .n{font-family:var(--serif);font-size:22px;color:var(--copper);font-weight:700;line-height:1.2}
+.fix h4{margin:0;font-size:17.5px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fix p{margin:5px 0 0;color:var(--muted);font-size:15.5px}
+.tag{font-size:12px;font-weight:800;border:1px solid;border-radius:999px;padding:1px 10px;line-height:1.7}
+.tag.urgent{color:var(--worst);border-color:#5c322a}
+.tag.important{color:var(--mid);border-color:#57481f}
+.tag.improve{color:var(--muted);border-color:var(--line2)}
+.more-gaps{color:var(--faint);font-size:14.5px;margin-top:16px}
+.next-step{margin-top:52px;background:#241a0f;border:1px solid #4a3820;border-radius:18px;padding:clamp(24px,4vw,40px);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.next-step h3{font-size:clamp(24px,3vw,32px);font-weight:900}
+.next-step p{color:var(--muted);margin:12px 0 0}
+.next-step .actions{display:grid;gap:12px;justify-items:stretch}
+.restart{background:none;border:0;color:var(--faint);font-weight:700;font-size:14.5px;padding:10px;min-height:44px}
+.restart:hover{color:var(--copper2)}
+
+/* ---------- after / faq ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line)}
+.step{padding:32px 28px 36px;border-inline-start:1px solid var(--line)}
+.step:first-child{border-inline-start:0;padding-inline-start:0}
+.step .n{font-family:var(--serif);font-size:15px;color:var(--copper);font-weight:700}
+.step h3{font-size:24px;margin:12px 0 10px}
+.step p{color:var(--muted);margin:0;font-size:16px}
+.step .price{margin-top:16px;color:var(--copper2);font-weight:800;font-size:15.5px}
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;
+  padding:20px 2px;font-weight:800;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--serif);color:var(--copper);font-size:24px;line-height:1;flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 22px;max-width:38em}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:baseline}
+footer .who b{font-family:var(--serif);font-size:22px}
+footer .who span{display:block;color:var(--faint);font-size:14px;margin-top:3px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;padding:8px 0}
+footer nav a:hover{color:var(--copper2)}
+.fine{color:var(--faint);font-size:13px;width:100%;margin:0}
+
+/* ---------- command center ---------- */
+.status-strip{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;border-block:1px solid var(--line);padding:14px 0;font-size:14px;font-weight:700;color:var(--muted)}
+.status-strip .dot{width:9px;height:9px;border-radius:50%;background:var(--good);display:inline-block;margin-inline-end:8px;box-shadow:0 0 0 4px rgba(143,192,138,.14)}
+.status-strip b{color:var(--ink)}
+.console{background:linear-gradient(180deg,#1d1811,#14110d);border:1px solid var(--line2);border-radius:22px;overflow:hidden}
+.console-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px clamp(18px,3vw,30px);border-bottom:1px solid var(--line);background:rgba(215,154,85,.05)}
+.console-bar h3{font-size:24px}
+.sim-tag{font-size:12.5px;font-weight:800;color:var(--copper2);border:1px solid #57401f;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;min-height:42px}
+.ctl:hover{border-color:var(--copper);color:var(--copper2)}
+.ctl[aria-pressed="true"]{background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}
+.console-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:0}
+.console-main{padding:clamp(18px,3vw,30px);border-inline-end:1px solid var(--line)}
+.console-side{padding:clamp(18px,3vw,30px);background:rgba(0,0,0,.18)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.kpi{border-top:2px solid var(--line2);padding-top:12px}
+.kpi b{font-family:var(--serif);font-size:38px;line-height:1;color:var(--copper2);display:block}
+.kpi span{font-size:13px;color:var(--faint);font-weight:700}
+.gauge{height:10px;background:#2a231a;border-radius:99px;overflow:hidden;margin:10px 0 26px}
+.gauge i{display:block;height:100%;width:82%;background:linear-gradient(90deg,var(--copper),var(--good));border-radius:99px;transition:width .8s ease}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px;background:#17130f;transition:border-color .3s,background .3s}
+.pc.warn{border-color:#6b5423;background:#211a0f}.pc.alert{border-color:#7a3b30;background:#241410}.pc.working{border-color:var(--copper)}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc-name{font-weight:800;font-size:14.5px}
+.pc-dot{width:10px;height:10px;border-radius:50%;background:var(--good);flex:none}
+.pc.warn .pc-dot{background:var(--mid)}.pc.alert .pc-dot{background:var(--worst)}.pc.working .pc-dot{background:var(--copper)}
+.pc-score{font-family:var(--serif);font-size:30px;line-height:1.1}
+.pc-status{font-size:12.5px;color:var(--muted);font-weight:700;min-height:2.6em}
+.mini{height:5px;background:#2a231a;border-radius:99px;overflow:hidden;margin-top:8px}.mini i{display:block;height:100%;background:var(--copper);transition:width .7s ease}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.feed li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted);animation:feedin .35s ease}
+.feed li b{color:var(--ink)} .feed time{color:var(--copper);font-weight:800;font-size:12px;display:block}
+@keyframes feedin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.incident{border:1px solid #6b5423;background:#221a0f;border-radius:14px;padding:16px;margin-bottom:14px}
+.incident.resolved{border-color:#3f5a3c;background:#151d13}
+.incident h4{margin:0 0 6px;font-size:16px}.incident p{margin:0;color:var(--muted);font-size:14px}
+.incident .track{margin-top:12px}
+.trigger-row{display:flex;flex-wrap:wrap;gap:10px;padding:20px clamp(18px,3vw,30px);border-top:1px solid var(--line);align-items:center}
+.trigger-row span{font-weight:800;color:var(--muted);font-size:14px}
+.trigger{background:transparent;color:var(--copper2);border:1px solid #57401f;border-radius:999px;padding:11px 18px;font-weight:800;min-height:46px}
+.trigger:hover{background:#2b2013}.trigger:disabled{opacity:.45;cursor:wait}
+.demo-note{font-size:13.5px;color:var(--faint);margin-top:14px}
+/* offer */
+.offer-row{display:grid;grid-template-columns:1fr auto;gap:20px 48px;padding:30px 0;border-bottom:1px solid var(--line);align-items:center}
+.offer-row:first-child{border-top:1px solid var(--line)}
+.offer-row.flag{background:linear-gradient(90deg,rgba(215,154,85,.10),transparent);padding-inline:22px;border:1px solid #4a3820;border-radius:18px;margin:14px 0}
+.offer-row h3{font-size:28px;margin:6px 0 8px}.offer-row p{color:var(--muted);margin:0;max-width:38em}
+.offer-row ul{color:var(--muted);margin:14px 0 0;padding-inline-start:20px}
+.price-big{text-align:center;min-width:190px}.price-big b{font-family:var(--serif);font-size:34px;color:var(--copper2);display:block;line-height:1.15}
+.price-big span{font-size:13px;color:var(--faint);font-weight:700;display:block;margin:6px 0 14px}
+.compare{margin-top:56px}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cmp-row.head{font-weight:800;color:var(--copper2);border-bottom:2px solid var(--line2)}
+.cmp-row div{color:var(--muted)} .cmp-row div:first-child{color:var(--ink);font-weight:800}
+.wa-float{position:fixed;inset-inline-start:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;background:var(--copper);color:var(--copper-ink);text-decoration:none;font-weight:900;border-radius:999px;padding:13px 20px;box-shadow:0 12px 32px rgba(0,0,0,.45);display:inline-flex;gap:9px;align-items:center;min-height:50px}
+.final-cta{border-block:1px solid var(--line);padding:64px 0;text-align:center}
+.final-cta h2{font-size:clamp(32px,5vw,54px);font-weight:900;max-width:16em;margin:0 auto}
+.final-cta p{color:var(--muted);max-width:36em;margin:18px auto 28px}
+@media (max-width:860px){
+  .console-grid{grid-template-columns:1fr}.console-main{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .fleet{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr 1fr;gap:10px}.kpi b{font-size:28px}
+  .offer-row{grid-template-columns:1fr}.price-big{text-align:right;min-width:0}
+  .cmp-row{grid-template-columns:1fr;gap:6px}.cmp-row.head{display:none}
+  .cmp-row div:nth-child(2)::before{content:"IT ידני: ";color:var(--faint);font-weight:800}
+  .cmp-row div:nth-child(3)::before{content:"מגן עם סוכן AI: ";color:var(--copper);font-weight:800}
+}
+@media (max-width:420px){.fleet{grid-template-columns:1fr 1fr}.pc{padding:11px}.wa-float{inset-inline:14px;justify-content:center}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:44px 0 44px}
+  .dial-fig svg{max-width:320px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{padding:18px 14px}
+  .facts div:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .intro-grid,.result-grid,.next-step{grid-template-columns:1fr}
+  .result-head{grid-template-columns:1fr;justify-items:start}
+  .steps{grid-template-columns:1fr}
+  .step{border-inline-start:0;padding-inline:0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:0}
+  section{padding:56px 0}
+  .btn{width:100%}
+  .cta-row .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  body{background:#fff;color:#161310}
+  .mast .site,.hero,.facts,#after,#faq,.stage-nav,.next-step .actions,.restart{display:none!important}
+  .stage{border:0;padding:0;background:#fff}
+  .grade-sub,.fix p,.catbar .row span:last-child{color:#444}
+  section{padding:12px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <a class="brand" href="#top" aria-label="מגן — מבחן מוכנות סייבר">
+    <svg width="34" height="38" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+      <path d="M17 2 30 6.5v11c0 8.6-5.4 14.6-13 18.5C9.4 32.1 4 26.1 4 17.5v-11L17 2Z" stroke="#d79a55" stroke-width="1.8"/>
+      <path d="M11 18.5l4.2 4.2L23.5 14" stroke="#efc184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span style="margin:0"><b>מגן</b><span>מרכז שליטה · IT עם סוכן AI</span></span>
+  </a>
+  <a class="site" href="https://muse.ai/s/michael-fedorovsky-it-services-xaxh83a5xq3xaxhs/XLgbxwc9JKVgCbw125n8IpfXABGg7qLVxBjzwE5H1yw">לשירותי ה־IT של מיכאל ←</a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow">מגן · מרכז שליטה לעסקים קטנים</p>
+      <h1>מחלקת IT עם סוכן AI ששומרת על מחשבי העסק — <em>לפני שמשהו נשבר</em></h1>
+      <p class="lede">עדכונים, דרייברים, גיבויים, דיסקים ואיומים — מטופלים בשוטף על ידי סוכן AI, בפיקוח של מומחה System Administrator ו־DevOps. צפה בהדגמה, הפעל תקלה בעצמך, וראה איך המרכז מגיב. אחר כך בדוק את מוכנות העסק שלך בחינם.</p>
+      <div class="cta-row">
+        <a class="btn" href="#demo">צפה בהדגמה חיה</a>
+        <button class="btn ghost" id="startHero" type="button">בדוק מוכנות חינם</button>
+      </div>
+      <p class="trust"><b>ביקורת ראשונה חינם</b> · בלי הרשמה · בלי התחייבות · התשובות נשארות בדפדפן שלך</p>
+      <p class="byline">נבנה על ידי <b>מיכאל פדורובסקי</b>, System Administrator ומומחה DevOps ואוטומציה — אותו אדם שיטפל במחשבים שלך אם תבחר להמשיך. בלי מוקד, בלי נציג מכירות.</p>
+    </div>
+    <figure class="dial-fig" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" role="img" aria-label="">
+        <circle cx="200" cy="200" r="186" stroke="#322a20"/>
+        <circle cx="200" cy="200" r="150" stroke="#322a20" stroke-dasharray="2 7"/>
+        <g stroke="#453a2a" stroke-width="1.4">
+          <path d="M200 14v18M200 368v18M14 200h18M368 200h18M68 68l13 13M319 319l13 13M332 68l-13 13M81 319l-13 13"/>
+        </g>
+        <path d="M200 50a150 150 0 1 1-106 256" stroke="#d79a55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M200 92l74 25v60c0 52-31 88-74 111-43-23-74-59-74-111v-60l74-25Z" stroke="#d79a55" stroke-width="2"/>
+        <path d="M200 112l55 19v46c0 40-23 68-55 86-32-18-55-46-55-86v-46l55-19Z" stroke="#453a2a"/>
+        <path d="M166 196l24 24 46-50" stroke="#efc184" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#8d7f68" font-family="Assistant,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+          <text x="200" y="40">100</text><text x="200" y="382">50</text>
+          <text x="34" y="206">25</text><text x="366" y="206">75</text>
+        </g>
+      </svg>
+      <figcaption>ציון אחד מ־0 עד 100 · שישה תחומים · תוכנית תיקונים</figcaption>
+    </figure>
+  </div>
+
+  <div class="facts">
+    <div><b class="num">18</b><span>שאלות בשפה פשוטה</span></div>
+    <div><b class="num">6</b><span>תחומי מוכנות נבדקים</span></div>
+    <div><b class="num">3</b><span>דקות, בערך, מההתחלה לציון</span></div>
+    <div><b class="num">0</b><span>פרטים שנשלחים החוצה</span></div>
+  </div>
+
+  <div class="status-strip" aria-label="מצב ההדגמה">
+    <span><i class="dot"></i><b>מרכז השליטה פעיל</b> בהדגמה</span>
+    <span>ציון צי: <b class="num" id="stripScore">—</b></span>
+    <span>מחשבים במעקב: <b class="num">12</b></span>
+    <span>פעולות סוכן בהדגמה: <b class="num" id="stripActions">0</b></span>
+    <span class="sim-tag">הדגמה להמחשה</span>
+  </div>
+
+  <!-- LIVE DEMO -->
+  <section id="demo" aria-label="הדגמת מרכז השליטה">
+    <div class="sec-head">
+      <h2>ראה את הסוכן עובד. אחר כך נסה לשבור משהו.</h2>
+      <p>זו הדגמה אינטראקטיבית להמחשה, עם נתוני דוגמה — לא לקוחות אמיתיים. הצי, הציונים והאירועים מדומים כדי להראות את שיטת העבודה: ניטור רציף, תיקון שוטף, והסלמה למיכאל רק כשצריך שיקול דעת אנושי.</p>
+    </div>
+    <div class="console">
+      <div class="console-bar">
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><h3>מרכז שליטה — צי עסק לדוגמה</h3><span class="sim-tag">הדגמה להמחשה · נתוני דוגמה</span></div>
+        <div class="controls" aria-label="בקרת הדגמה">
+          <button class="ctl" id="playBtn" type="button" aria-pressed="true">השהה</button>
+          <button class="ctl" id="speed1" type="button" aria-pressed="true">מהירות ×1</button>
+          <button class="ctl" id="speed2" type="button" aria-pressed="false">×2</button>
+          <button class="ctl" id="resetDemo" type="button">אפס</button>
+        </div>
+      </div>
+      <div class="console-grid">
+        <div class="console-main">
+          <div class="kpis">
+            <div class="kpi"><b class="num" id="fleetScore">—</b><span>ציון בריאות הצי</span></div>
+            <div class="kpi"><b class="num" id="healthyCount">—</b><span>מחשבים תקינים</span></div>
+            <div class="kpi"><b class="num" id="actionCount">0</b><span>פעולות שבוצעו בהדגמה</span></div>
+          </div>
+          <div class="gauge" role="progressbar" aria-label="ציון בריאות הצי בהדגמה" aria-valuemin="0" aria-valuemax="100" id="fleetGauge"><i id="fleetGaugeFill"></i></div>
+          <div class="fleet" id="fleet"></div>
+        </div>
+        <aside class="console-side">
+          <p class="cat-label" style="margin-top:0">אירועים פעילים</p>
+          <div id="incidents"><p style="color:var(--faint);font-size:14px" id="noIncident">אין אירוע פעיל. הפעל אחד מהכפתורים למטה וצפה בתגובה.</p></div>
+          <p class="cat-label" style="margin-top:28px">יומן סוכן AI</p>
+          <ul class="feed" id="feed" aria-label="יומן פעולות מדומה"></ul>
+        </aside>
+      </div>
+      <div class="trigger-row">
+        <span>נסה בעצמך:</span>
+        <button class="trigger" type="button" data-incident="ransomware">הדמיית מתקפת כופרה</button>
+        <button class="trigger" type="button" data-incident="disk">דיסק מתמלא</button>
+        <button class="trigger" type="button" data-incident="driver">דרייבר נשבר</button>
+        <button class="trigger" type="button" data-incident="backup">גיבוי נכשל</button>
+      </div>
+    </div>
+    <p class="demo-note">ההדגמה אינה הבטחה לתוצאה ואינה מציגה לקוח אמיתי. בעסק אמיתי כל פעולה רגישה נעשית בהרשאות מוגדרות ובפיקוח של מיכאל, וגיבויים ושחזורים נבדקים על המערכות עצמן.</p>
+  </section>
+
+  <!-- ASSESSMENT -->
+  <section id="assessment" aria-label="מבחן המוכנות">
+    <div class="sec-head" id="assessHead">
+      <h2>המבחן עצמו</h2>
+      <p>ענה כמו שהמצב באמת, לא כמו שהיית רוצה שיהיה. אם אתה לא בטוח בתשובה — זו כנראה התשובה השנייה או השלישית. בדיוק בשביל זה המבחן קיים.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- intro -->
+      <div id="intro">
+        <p class="cat-label">מה נבדק</p>
+        <div class="intro-grid" id="introGrid"></div>
+        <button class="btn" id="startBtn" type="button">מתחילים — שאלה ראשונה</button>
+        <p class="trust">אפשר לחזור אחורה ולשנות כל תשובה. שום דבר לא נשמר ולא נשלח.</p>
+      </div>
+
+      <!-- question -->
+      <div id="quiz" hidden>
+        <div class="stage-top">
+          <span class="cat-label" id="qCat"></span>
+          <span class="count" id="qCount"></span>
+        </div>
+        <div class="bar" role="progressbar" aria-label="התקדמות המבחן" aria-valuemin="0" aria-valuemax="18" id="progress"><i id="progressFill"></i></div>
+        <h3 class="q-text" id="qText" tabindex="-1"></h3>
+        <p class="q-why" id="qWhy"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="stage-nav">
+          <button class="back" id="backBtn" type="button">→ לשאלה הקודמת</button>
+          <span class="hint">בחירת תשובה עוברת לשאלה הבאה</span>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div id="result" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" style="padding-top:8px">
+    <div class="sec-head">
+      <h2>הצעה ברורה, בלי למכור שעות מיותרות</h2>
+      <p>מתחילים בביקורת חינמית. רק אחרי שרואים את המחשבים, את הפערים ואת התוכנית — בוחרים מסלול.</p>
+    </div>
+    <div>
+      <article class="offer-row">
+        <div><span class="cat-label">נקודת פתיחה</span><h3>ביקורת מוכנות חינמית</h3><p>בדיקה מרחוק של המחשבים עצמם: עדכונים חסרים, גיבויים, גישות פתוחות וסיכונים ששאלון לא יכול לראות. בסוף — תמונה מדויקת ותוכנית לפי דחיפות.</p></div>
+        <div class="price-big"><b>חינם</b><span>בלי התחייבות</span><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%94%D7%97%D7%99%D7%A0%D7%9E%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%92%D7%9F">קבע ביקורת</a></div>
+      </article>
+      <article class="offer-row flag">
+        <div><span class="cat-label">חבילת הדגל</span><h3>מגן AI — טיפול חכם עם סוכן AI</h3><p>הסוכן מטפל בשוטף, מיכאל מפקח ומטפל אישית במה שדורש שיקול דעת. תקלות נתפסות כשהן עוד קטנות, לא כשהעבודה נעצרת.</p>
+        <ul><li>ניטור בריאות, דיסקים, גיבויים ועדכונים</li><li>עדכוני Windows, תוכנות ודרייברים מבוקרים</li><li>תיקון תקלות נפוצות והתראות לפני כשל</li><li>גישה מאובטחת ותמיכה של אדם שמכיר את העסק</li></ul></div>
+        <div class="price-big"><b class="num">300–450 ₪</b><span>למחשב לחודש</span><a class="btn" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%9E%D7%92%D7%9F%20AI%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99">דבר איתי על מגן AI</a></div>
+      </article>
+      <article class="offer-row">
+        <div><span class="cat-label">טיפול חודשי</span><h3>מנוי IT קבוע לעסק</h3><p>עדכונים ודרייברים, ניטור, גיבויים ותמיכה — כתובת אחת קבועה שמכירה את המחשבים, הרשת והגיבויים שלך.</p></div>
+        <div class="price-big"><b class="num">150–300 ₪</b><span>למחשב לחודש</span><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A0%D7%95%D7%99%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%94%D7%97%D7%95%D7%93%D7%A9%D7%99">בדוק התאמה</a></div>
+      </article>
+      <article class="offer-row">
+        <div><span class="cat-label">לפרטיים</span><h3>עזרה נקודתית, בלי תיקון — בלי תשלום</h3><p>מחשב איטי, תקלה, התקנה או סידור מחשב חדש. מחיר ידוע מראש, ותשלום רק אם הבעיה נפתרה.</p></div>
+        <div class="price-big"><b class="num">200–350 ₪</b><span>לשעה · no-fix-no-pay</span><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%AA%D7%A7%D7%9C%D7%94%20%D7%91%D7%9E%D7%97%D7%A9%D7%91%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94">שלח תיאור תקלה</a></div>
+      </article>
+    </div>
+    <div class="compare">
+      <div class="sec-head"><h2>IT ידני מול מגן עם סוכן AI</h2></div>
+      <div class="cmp-row head"><div>מה קורה</div><div>IT ידני</div><div>מגן עם סוכן AI</div></div>
+      <div class="cmp-row"><div>עדכון חסר</div><div>מתגלה בביקור הבא, אם זוכרים לבדוק</div><div>מסומן בניטור ומטופל במחזור מבוקר</div></div>
+      <div class="cmp-row"><div>דיסק מתמלא</div><div>העובד מגלה כשהמחשב נעצר</div><div>התראה מוקדמת, ניקוי ובדיקת סיבה</div></div>
+      <div class="cmp-row"><div>גיבוי נכשל</div><div>עלול להתגלות רק ביום השחזור</div><div>כשל מדווח, נבדק ומוסלם כשצריך</div></div>
+      <div class="cmp-row"><div>תקלה מורכבת</div><div>טכנאי מתחיל מאפס בכל פעם</div><div>מיכאל נכנס עם ההקשר, היומן והמלאי</div></div>
+    </div>
+  </section>
+
+  <!-- AFTER -->
+  <section id="after" style="padding-top:8px">
+    <div class="sec-head">
+      <h2>מהציון לעסק מוגן — שלושה צעדים</h2>
+      <p>הציון הוא ההתחלה, לא המכירה. אם התוצאה מטרידה אותך, ככה ממשיכים — בלי התחייבות עד שאתה רואה תוכנית ומחיר.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="n">צעד ראשון</span>
+        <h3>ביקורת חינמית</h3>
+        <p>מיכאל עובר איתך על התוצאה ובודק את המחשבים עצמם מרחוק: עדכונים חסרים, גיבויים, גישות פתוחות וסיכונים שהשאלון לא יכול לראות. אתה מקבל תמונה מדויקת, לא ניחוש.</p>
+        <p class="price">חינם · בלי התחייבות</p>
+      </article>
+      <article class="step">
+        <span class="n">צעד שני</span>
+        <h3>סוגרים את הפערים</h3>
+        <p>תוכנית תיקונים לפי דחיפות: קודם מה שיכול להפיל את העסק — גיבוי שלא נבדק, גישה מרחוק פתוחה, חשבונות בלי אימות דו־שלבי — ואחר כך השאר, בקצב שמתאים לך.</p>
+        <p class="price">מחיר ידוע מראש, לפני שמתחילים</p>
+      </article>
+      <article class="step">
+        <span class="n">צעד שלישי</span>
+        <h3>מישהו שומר על זה</h3>
+        <p>טיפול חודשי קבוע: עדכונים ודרייברים, ניטור, גיבויים ותמיכה — או חבילת הפרימיום עם סוכן AI שמטפל בשוטף בפיקוח של מיכאל, כך שתקלות נתפסות לפני שהן עוצרות עבודה.</p>
+        <p class="price">150–300 ₪ למחשב לחודש · פרימיום AI: 300–450 ₪</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="sec-head"><h2>שאלות ששואלים לפני</h2></div>
+    <div class="faq">
+      <details>
+        <summary>זה באמת חינם? מה הקאץ׳?</summary>
+        <p>באמת חינם, וגם הביקורת שאחריו חינמית. ההיגיון פשוט: עסק שמבין בדיוק איפה הוא חשוף הוא עסק שמבין למה כדאי לו טיפול קבוע. אם הציון שלך גבוה ואתה לא צריך כלום — הרווחת אישור, בלי לשלם עליו.</p>
+      </details>
+      <details>
+        <summary>כמה זמן זה לוקח, וצריך ידע טכני?</summary>
+        <p>בערך שלוש דקות. השאלות כתובות לבעל עסק, לא לאיש IT, ולכל שאלה יש שורה אחת שמסבירה למה היא חשובה. אם אתה לא יודע תשובה — בחר את האפשרות הכנה ביותר; ״לא יודע״ הוא בעצמו ממצא.</p>
+      </details>
+      <details>
+        <summary>איזה מידע נאסף על העסק שלי?</summary>
+        <p>שום מידע. אין הרשמה, אין שרת, אין מעקב — החישוב כולו קורה בדפדפן שלך, והתשובות נמחקות כשסוגרים את הדף. הדבר היחיד שיוצא החוצה הוא הודעת הוואטסאפ, ורק אם אתה בוחר ללחוץ עליה ולשלוח אותה בעצמך.</p>
+      </details>
+      <details>
+        <summary>הציון יצא נמוך. כמה זה דחוף?</summary>
+        <p>תלוי איפה הפערים. גיבוי שמעולם לא שוחזר או גישה מרחוק עם סיסמה קבועה הם דברים שמתקנים השבוע. רשימת התיקונים בתוצאה מסודרת בדיוק לפי זה — הדחוף למעלה — והביקורת החינמית תגיד לך מה באמת בוער ומה יכול לחכות.</p>
+      </details>
+      <details>
+        <summary>חברת הביטוח או לקוח גדול דורשים ממני הוכחת מוכנות. זה עוזר?</summary>
+        <p>המבחן הזה הוא נקודת הפתיחה: הוא ממפה את אותם תחומים ששאלוני ביטוח סייבר ודרישות לקוחות בודקים — אימות דו־שלבי, גיבויים, עדכונים, הגנת תחנות וגישה מרחוק. בביקורת נעבור על הדרישות הספציפיות שלך ונבנה תוכנית לסגור אותן.</p>
+      </details>
+      <details>
+        <summary>מי עומד מאחורי זה?</summary>
+        <p>מיכאל פדורובסקי, System Administrator ומומחה DevOps ואוטומציה. הוא בונה מערכות עדכון, ניטור וגישה מאובטחת למחשבי Windows — והמבחן הזה משקף בדיוק את מה שהוא בודק כשהוא נכנס לעסק חדש.</p>
+      </details>
+    </div>
+  </section>
+  <div class="final-cta">
+    <h2>המחשבים שלך יטופלו. השאלה היא אם לפני התקלה או אחריה.</h2>
+    <p>התחל בביקורת חינמית, או שלח את ציון המוכנות שלך. מיכאל יחזור אליך עם תמונה ברורה ותוכנית — בלי מוקד ובלי נציג מכירות.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20%D7%94%D7%97%D7%99%D7%A0%D7%9E%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%92%D7%9F">ביקורת חינמית בוואטסאפ</a>
+  </div>
+</main>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9F" aria-label="שלח הודעת וואטסאפ למיכאל"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5c0 4 3 7 7 7l1-2-3-1.5-1.5 1a6 6 0 0 1-2.5-2.5l1-1.5L9 6.5l-.5 2Z" fill="currentColor"/></svg>וואטסאפ למיכאל</a>
+
+<footer>
+  <div class="who">
+    <b>מיכאל פדורובסקי</b>
+    <span>System Administrator · DevOps ואוטומציה · מגן — מוכנות סייבר לעסקים קטנים</span>
+  </div>
+  <nav aria-label="קישורים">
+    <a href="https://wa.me/972547632418?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20%D7%94%D7%97%D7%99%D7%A0%D7%9E%D7%99%D7%AA" target="_blank" rel="noopener">וואטסאפ <span dir="ltr" class="num">054-763-2418</span></a>
+    <a href="https://muse.ai/s/michael-fedorovsky-it-services-xaxh83a5xq3xaxhs/XLgbxwc9JKVgCbw125n8IpfXABGg7qLVxBjzwE5H1yw">כל שירותי ה־IT</a>
+    <a href="#assessment">למבחן</a>
+  </nav>
+  <p class="fine">הציון הוא הערכת מוכנות על בסיס התשובות שלך, לא בדיקת חדירה ולא תחליף לביקורת מקצועית של המערכות עצמן.</p>
+</footer>
+</div>
+
+<script>
+var WA = "972547632418";
+var SITE = "https://muse.ai/s/michael-fedorovsky-it-services-xaxh83a5xq3xaxhs/XLgbxwc9JKVgCbw125n8IpfXABGg7qLVxBjzwE5H1yw";
+
+var CATS = [
+  {id:"updates", name:"עדכונים ודרייברים", blurb:"Windows, תוכנות ודרייברים — הדלת שתוקפים מנסים ראשונה."},
+  {id:"backup",  name:"גיבוי ושחזור",      blurb:"מה קורה ביום שבו הכול ננעל או נמחק."},
+  {id:"access",  name:"סיסמאות ואימות",    blurb:"מי יכול להיכנס למה, וכמה קשה לגנוב ממנו את המפתח."},
+  {id:"defense", name:"הגנה על המחשבים",   blurb:"אנטי־וירוס, חומת אש והאנשים שלוחצים על קישורים."},
+  {id:"remote",  name:"גישה מרחוק ורשת",   blurb:"איך נכנסים לעסק מבחוץ — אתה, וכל מי שמנסה."},
+  {id:"care",    name:"ניטור ותמיכה",      blurb:"מי שם לב כשמשהו נשבר, וכמה מהר זה מתוקן."}
+];
+
+/* w = points (all questions sum to 100). s = share earned: 1 / .5 / 0 */
+var Q = [
+{cat:"updates",w:7,q:"האם כל המחשבים בעסק מעודכנים בעדכוני האבטחה של Windows?",
+ why:"רוב המתקפות המוצלחות מנצלות פרצה שכבר יצא לה תיקון — פשוט לא התקינו אותו.",
+ o:[["כן, העדכונים רצים אוטומטית ומישהו מוודא שהם באמת הותקנו",1],
+    ["בערך. כל מחשב מעדכן כשמישהו נזכר או כשהוא מבקש הפעלה מחדש",.5],
+    ["לא ממש, או שאין לי מושג מה המצב בכל מחשב",0]],
+ fix:["להעביר את עדכוני Windows לאוטומטי ומבוקר","עדכוני אבטחה מותקנים בכל מחשב בלוח זמנים קבוע, עם בדיקה ששום מחשב לא נשאר מאחור — בלי להסתמך על זיכרון של עובדים."]},
+{cat:"updates",w:5,q:"ומה עם שאר התוכנות — דפדפן, Office, PDF, תוכנות העסק?",
+ why:"פרצה בדפדפן או בקורא PDF מסוכנת בדיוק כמו פרצה ב־Windows, וקלה יותר לניצול.",
+ o:[["הכול מתעדכן אוטומטית, כולל התוכנות העסקיות",1],
+    ["הדפדפן כן, השאר כשמזדמן",.5],
+    ["יש תוכנות שלא עודכנו שנים, או שאני לא יודע",0]],
+ fix:["לעדכן גם את התוכנות, לא רק את Windows","דפדפנים, Office, קוראי PDF ותוכנות עסקיות נכנסים לאותו מחזור עדכונים אוטומטי, ותוכנות שיצאו מתמיכה מוחלפות."]},
+{cat:"updates",w:6,q:"הדרייברים והקושחה (firmware) של המחשבים מעודכנים?",
+ why:"דרייבר ישן הוא גם תקלות וביצועים גרועים וגם פרצת אבטחה שמעט עסקים בכלל בודקים.",
+ o:[["כן, נבדקים ומתעדכנים כחלק מהטיפול השוטף",1],
+    ["רק כשמשהו מפסיק לעבוד",.5],
+    ["מעולם לא בדקנו, או שאני לא יודע מה זה אומר אצלנו",0]],
+ fix:["לבדוק דרייברים וקושחה בכל מחשב","סריקה מלאה של דרייברים חסרים או מיושנים ועדכון מבוקר שלהם — בדיוק סוג האוטומציה שמיכאל בונה ומפעיל."]},
+
+{cat:"backup",w:9,q:"האם קיים גיבוי קבוע ואוטומטי לקבצים ולמערכות של העסק?",
+ why:"בלי גיבוי, מתקפת כופר אחת היא לא תקלה — היא סוף העסק כפי שהכרת אותו.",
+ o:[["כן, גיבוי אוטומטי יומי לכל מה שחשוב",1],
+    ["יש משהו — דיסק חיצוני או העתקה מדי פעם, לא בטוח כמה עדכני",.5],
+    ["אין גיבוי מסודר, או שהכול ״נמצא על המחשב של מישהו״",0]],
+ fix:["להקים גיבוי אוטומטי יומי","כל הקבצים והמערכות הקריטיות מגובים אוטומטית כל יום, עם התראה אם גיבוי נכשל — לא גילוי בדיעבד."]},
+{cat:"backup",w:7,q:"הגיבוי שמור גם מחוץ לעסק, במקום שמתקפה לא יכולה להגיע אליו?",
+ why:"תוכנות כופר מוחקות קודם כול את הגיבויים שהן מוצאות מחוברים לרשת.",
+ o:[["כן, יש עותק בענן או מנותק, מוגן ממחיקה",1],
+    ["הגיבוי בעסק עצמו — דיסק או שרת באותה רשת",.5],
+    ["אין עותק נוסף, או שאני לא יודע איפה הגיבוי נמצא",0]],
+ fix:["להוציא עותק גיבוי מהישג ידה של מתקפה","עותק ענן מוגן ממחיקה או עותק מנותק, כך שגם שריפה, גניבה או כופר לא לוקחים את העסק איתם."]},
+{cat:"backup",w:6,q:"ניסיתם פעם לשחזר מהגיבוי — וזה באמת עבד?",
+ why:"גיבוי שמעולם לא שוחזר הוא תקווה, לא תוכנית. עסקים מגלים את זה ביום הכי גרוע.",
+ o:[["כן, שחזור נבדק מדי פעם ועובד",1],
+    ["פעם אחת, מזמן, או רק קובץ בודד",.5],
+    ["מעולם לא ניסינו",0]],
+ fix:["לבדוק שחזור אמיתי, לא רק גיבוי","שחזור ניסיוני מתוזמן שמוכיח שאפשר לחזור לעבודה, וכמה זמן זה באמת לוקח."]},
+
+{cat:"access",w:8,q:"האם מופעל אימות דו־שלבי (MFA) במייל, בבנק ובמערכות החשובות?",
+ why:"סיסמה גנובה בלי אימות דו־שלבי היא כניסה חופשית. עם אימות — היא כמעט חסרת ערך.",
+ o:[["כן, בכל החשבונות החשובים, לכל העובדים",1],
+    ["אצלי כן, אצל חלק מהעובדים או המערכות לא",.5],
+    ["לא, או שאני לא בטוח מה מופעל איפה",0]],
+ fix:["להפעיל אימות דו־שלבי בכל מקום שחשוב","מייל, בנק, ענן ומערכות עסקיות — לכל עובד, בלי יוצאים מן הכלל. התיקון הזול והמשפיע ביותר ברשימה."]},
+{cat:"access",w:5,q:"איך מנוהלות הסיסמאות בעסק?",
+ why:"סיסמה אחת שחוזרת בכל מקום אומרת שדליפה באתר אחד פותחת את כל העסק.",
+ o:[["מנהל סיסמאות, סיסמה ייחודית לכל שירות",1],
+    ["כל אחד מסתדר לבד — חלק רשום, חלק בראש",.5],
+    ["יש סיסמאות משותפות, או אותה סיסמה בכמה מקומות",0]],
+ fix:["לעבור למנהל סיסמאות ולסיסמאות ייחודיות","סיסמה שונה וחזקה לכל שירות, בלי פתקים, בלי קובץ אקסל ובלי סיסמה אחת שכולם יודעים."]},
+{cat:"access",w:5,q:"כשעובד עוזב, הגישות שלו נסגרות באותו יום?",
+ why:"חשבונות של עובדים לשעבר הם דלתות פתוחות שאף אחד לא שומר עליהן.",
+ o:[["כן, יש רשימה מסודרת והכול נסגר מיד",1],
+    ["בדרך כלל, אבל בלי רשימה — לפי הזיכרון",.5],
+    ["כנראה שעדיין יש גישות ישנות פתוחות",0]],
+ fix:["לסגור גישות ישנות ולבנות נוהל עזיבה","מיפוי של כל החשבונות וההרשאות, סגירת מה שלא צריך, ורשימה אחת שממנה סוגרים הכול ביום העזיבה."]},
+
+{cat:"defense",w:7,q:"על כל מחשב פועלת הגנה עדכנית מפני וירוסים וכופר?",
+ why:"הגנה טובה עוצרת את רוב המתקפות האוטומטיות עוד לפני שמישהו שם לב אליהן.",
+ o:[["כן, הגנה מנוהלת ומעודכנת בכל המחשבים",1],
+    ["יש אנטי־וירוס, אבל לא בטוח שהוא פעיל ומעודכן בכל מקום",.5],
+    ["חלק מהמחשבים בלי הגנה, או שאין לי מושג",0]],
+ fix:["לוודא הגנה פעילה ומעודכנת בכל מחשב","בדיקה של כל תחנה, הסרת הגנות שפגו או כבו, ומעבר להגנה מנוהלת שמדווחת כשמשהו קורה."]},
+{cat:"defense",w:4,q:"הרשת של העסק מוגנת — חומת אש, סיסמת Wi-Fi חזקה, אורחים בנפרד?",
+ why:"ראוטר עם סיסמת ברירת מחדל הוא הזמנה פתוחה, והוא נפוץ יותר ממה שנדמה לך.",
+ o:[["כן, הרשת הוגדרה כמו שצריך והאורחים מופרדים",1],
+    ["יש סיסמה ל־Wi-Fi, מעבר לזה לא בדקנו",.5],
+    ["הראוטר כמו שהוא הגיע מהספק, פחות או יותר",0]],
+ fix:["להקשיח את הרשת והראוטר","סיסמאות ניהול חדשות, קושחה מעודכנת, הפרדת אורחים וסגירת שירותים פתוחים שאף אחד לא צריך."]},
+{cat:"defense",w:5,q:"העובדים יודעים לזהות מייל מתחזה — ומה לעשות כשמגיע אחד?",
+ why:"רוב המתקפות מתחילות במייל אחד משכנע. אדם שיודע לעצור ולשאול הוא קו ההגנה האחרון.",
+ o:[["כן, דיברנו על זה ויש למי לפנות כשיש ספק",1],
+    ["כל אחד לפי שיקול דעתו, מקווים לטוב",.5],
+    ["כבר קרה שמישהו לחץ, או שמעולם לא דיברנו על זה",0]],
+ fix:["לתת לעובדים כלל פשוט וכתובת אחת לשאול","הדרכה קצרה ומעשית על מיילים מתחזים, וכלל אחד ברור: בספק — לא לוחצים, שואלים."]},
+
+{cat:"remote",w:7,q:"איך נכנסים למחשבי העסק מבחוץ?",
+ why:"גישה מרחוק עם סיסמה קבועה היא אחת הדרכים הנפוצות ביותר שבהן תוקפים נכנסים לעסקים קטנים.",
+ o:[["דרך חיבור מאובטח עם אימות — VPN או רשת פרטית כמו Tailscale",1],
+    ["TeamViewer או דומה, עם סיסמה קבועה",.5],
+    ["כמה דרכים שונות, או שאני לא בטוח מי יכול להיכנס ואיך",0]],
+ fix:["להחליף גישה מרחוק פתוחה בחיבור מאובטח","רשת פרטית מוצפנת עם אימות לכל משתמש, במקום סיסמה קבועה שעוברת מיד ליד."]},
+{cat:"remote",w:3,q:"עובדים מהבית או מהדרך? המחשבים האלה מוגנים כמו בעסק?",
+ why:"מחשב ביתי בלי עדכונים ובלי הגנה, מחובר לעסק, הוא החוליה החלשה של כל הרשת.",
+ o:[["כן, אותם עדכונים ואותה הגנה, או שלא עובדים מרחוק",1],
+    ["חלקית — תלוי במחשב ובאדם",.5],
+    ["כל אחד עם המחשב האישי שלו, בלי בדיקה",0]],
+ fix:["להביא את המחשבים המרוחקים לאותו תקן","עדכונים, הגנה וגישה מאובטחת גם בבית ובדרך — או הפרדה ברורה בין אישי לעסקי."]},
+{cat:"remote",w:4,q:"המידע של העסק — מי באמת יכול לראות את כולו?",
+ why:"כשכולם רואים הכול, חשבון אחד שנפרץ חושף את כל העסק, כולל משכורות ולקוחות.",
+ o:[["ההרשאות מחולקות לפי תפקיד, רגיש נשאר רגיש",1],
+    ["בעיקרון כן, אבל יש תיקיות שכולם מגיעים אליהן",.5],
+    ["כולם רואים הכול, ככה זה תמיד היה",0]],
+ fix:["לחלק הרשאות לפי תפקיד","כל עובד רואה את מה שהוא צריך לעבודה שלו — לא את ההנהלת חשבונות, לא את כל הלקוחות."]},
+
+{cat:"care",w:5,q:"אם דיסק עומד למות או גיבוי נכשל — מישהו ידע לפני שזה קורה?",
+ why:"רוב התקלות הקשות מתריעות מראש. השאלה היא רק אם מישהו מקשיב.",
+ o:[["כן, יש ניטור שמתריע ומישהו שמטפל בהתראות",1],
+    ["שמים לב כשמשהו מתחיל להיות איטי או מוזר",.5],
+    ["מגלים כשזה כבר לא עובד",0]],
+ fix:["להפעיל ניטור שמתריע לפני תקלה","בריאות דיסקים, גיבויים, עדכונים וביצועים תחת מעקב קבוע — תקלות נתפסות כשהן עוד קטנות."]},
+{cat:"care",w:4,q:"כשמשהו נשבר, יש אדם אחד שמכיר את העסק ואחראי לתקן?",
+ why:"במשבר, ההבדל בין שעה ליומיים הוא אם מישהו כבר מכיר את המערכות שלך.",
+ o:[["כן, יש איש IT קבוע שמכיר אותנו",1],
+    ["יש טכנאי שקוראים לו, כל פעם מתחיל מאפס",.5],
+    ["מחפשים מישהו בגוגל כשזה קורה",0]],
+ fix:["לקבוע כתובת אחת קבועה לתמיכה","אדם אחד שמכיר את המחשבים, הרשת והגיבויים שלך — ולא לומד אותם באמצע משבר."]},
+{cat:"care",w:3,q:"יש רשימה מסודרת של המחשבים, התוכנות והרישיונות בעסק?",
+ why:"אי אפשר להגן על מה שלא יודעים שקיים. מחשב שנשכח בפינה הוא מחשב לא מעודכן.",
+ o:[["כן, מלאי מעודכן של הכול",1],
+    ["בערך, בראש שלי או בקובץ ישן",.5],
+    ["אין רשימה",0]],
+ fix:["לבנות מלאי מלא של ציוד ותוכנות","כל מחשב, תוכנה ורישיון במקום אחד — הבסיס לכל עדכון, הגנה ותכנון תקציב."]}
+];
+
+var KEYS = ["א","ב","ג"];
+var answers = new Array(Q.length).fill(null);
+var cur = 0, advancing = false;
+var $ = function(id){ return document.getElementById(id); };
+function catName(id){ return CATS.filter(function(c){return c.id===id;})[0].name; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+$("introGrid").innerHTML = CATS.map(function(c,i){
+  var n = Q.filter(function(q){return q.cat===c.id;}).length;
+  return "<div><b class='num'>"+(i+1)+"</b><div><h3>"+c.name+" <span style='color:var(--faint);font-size:13px;font-weight:700'>· "+n+" שאלות</span></h3><p>"+c.blurb+"</p></div></div>";
+}).join("");
+
+function start(){
+  answers = new Array(Q.length).fill(null); cur = 0;
+  $("intro").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  render();
+  $("assessment").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(){
+  var q = Q[cur];
+  $("qCat").textContent = catName(q.cat);
+  $("qCount").innerHTML = "שאלה <span class='num'>"+(cur+1)+"</span> מתוך <span class='num'>"+Q.length+"</span>";
+  $("progressFill").style.width = (cur/Q.length*100)+"%";
+  $("progress").setAttribute("aria-valuenow", cur);
+  $("qText").textContent = q.q;
+  $("qWhy").innerHTML = "<b>למה זה חשוב:</b> " + esc(q.why);
+  $("backBtn").disabled = cur === 0;
+  $("qOpts").innerHTML = q.o.map(function(o,i){
+    return "<button type='button' class='opt' data-i='"+i+"' aria-pressed='"+(answers[cur]===i)+"'><span class='key' aria-hidden='true'>"+KEYS[i]+"</span><span>"+esc(o[0])+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("qOpts").children, function(btn){
+    btn.addEventListener("click", function(){
+      if (advancing) return; advancing = true;
+      answers[cur] = +btn.dataset.i;
+      Array.prototype.forEach.call($("qOpts").children, function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      $("progressFill").style.width = ((cur+1)/Q.length*100)+"%";
+      setTimeout(function(){
+        advancing = false;
+        if (cur < Q.length-1){ cur++; render(); $("qText").focus({preventScroll:true}); }
+        else showResult();
+      }, 0);
+    });
+  });
+}
+$("backBtn").addEventListener("click", function(){ if(cur>0){ cur--; render(); $("qText").focus({preventScroll:true}); } });
+$("startBtn").addEventListener("click", start);
+$("startHero").addEventListener("click", start);
+
+function gradeOf(s){
+  if (s>=80) return {name:"מוגן היטב", color:"var(--good)", hex:"#8fc08a",
+    sub:"העסק שלך במצב טוב מהרוב הגדול של העסקים הקטנים. מה שנשאר הוא לסגור את הפערים הקטנים שלמטה — ולוודא שמישהו שומר על זה ככה, כי מוכנות נשחקת עם הזמן."};
+  if (s>=60) return {name:"סביר — עם פערים", color:"var(--mid)", hex:"#e3c06a",
+    sub:"יש בסיס, אבל יש גם דלתות פתוחות. מתקפה רגילה לא צריכה יותר מפער אחד טוב, והרשימה שלמטה מראה בדיוק אילו פערים אלה אצלך, לפי סדר הדחיפות."};
+  if (s>=40) return {name:"חשוף", color:"var(--bad)", hex:"#e08a5f",
+    sub:"העסק שלך תלוי כרגע בעיקר במזל. כמה מהפערים שלמטה הם בדיוק אלה שמתקפות כופר וגניבת מידע מחפשות — אבל כולם ניתנים לסגירה, וחלקם תוך ימים."};
+  return {name:"בסיכון גבוה", color:"var(--worst)", hex:"#dd6f5e",
+    sub:"בכנות: מתקפה אחת מוצלחת יכולה לעצור את העסק או למחוק את המידע שלו. החדשות הטובות — כשהמצב כזה, הצעדים הראשונים הם גם הזולים ביותר וגם המשפיעים ביותר. מתחילים מלמעלה ברשימה."};
+}
+
+function showResult(){
+  var earned = 0, byCat = {}, gaps = [];
+  CATS.forEach(function(c){ byCat[c.id] = {got:0, max:0}; });
+  Q.forEach(function(q,i){
+    var s = q.o[answers[i]][1], got = q.w*s;
+    earned += got; byCat[q.cat].got += got; byCat[q.cat].max += q.w;
+    if (s < 1) gaps.push({q:q, lost:q.w-got, partial:s>0});
+  });
+  var score = Math.round(earned), g = gradeOf(score);
+  gaps.sort(function(a,b){ return b.lost-a.lost; });
+  var catRows = CATS.map(function(c){
+    var p = Math.round(byCat[c.id].got/byCat[c.id].max*100);
+    return {c:c, p:p};
+  });
+  var weakest = catRows.slice().sort(function(a,b){return a.p-b.p;})[0];
+  var shown = gaps.slice(0,8), rest = gaps.length - shown.length;
+  var C = 2*Math.PI*92;
+
+  var msg = "היי מיכאל, עשיתי את מבחן המוכנות של מגן וקיבלתי ציון " + score + " מתוך 100 (" + g.name + ")." +
+    (gaps.length ? " התחום החלש ביותר שלי הוא " + weakest.c.name + " (" + weakest.p + "%)." : "") +
+    " אשמח לביקורת החינמית ולתוכנית תיקונים.";
+  var waLink = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+
+  var fixesHtml = gaps.length ? shown.map(function(f,i){
+      var tag = f.lost>=6 ? ["urgent","דחוף"] : f.lost>=3 ? ["important","חשוב"] : ["improve","לשיפור"];
+      return "<div class='fix'><span class='n num'>"+(i+1)+"</span><div><h4>"+esc(f.q.fix[0])+
+        " <span class='tag "+tag[0]+"'>"+tag[1]+"</span></h4><p>"+esc(f.q.fix[1])+"</p>"+
+        "<p style='font-size:13.5px;color:var(--faint)'>"+catName(f.q.cat)+(f.partial?" · קיים חלקית, צריך להשלים":" · חסר היום")+"</p></div></div>";
+    }).join("") + (rest>0 ? "<p class='more-gaps'>ועוד "+rest+" פערים קטנים יותר — נעבור על כולם בביקורת החינמית, לפי אותו סדר.</p>" : "")
+    : "<p style='color:var(--muted)'>לא נמצאו פערים בתשובות שלך — מצב נדיר ומצוין. בביקורת החינמית נוודא שהמצב במחשבים עצמם תואם את התשובות, כי שם בדרך כלל מסתתרת ההפתעה.</p>";
+
+  $("quiz").hidden = true;
+  var r = $("result"); r.hidden = false;
+  r.innerHTML =
+    "<p class='cat-label' style='margin:0 0 26px'>התוצאה שלך</p>" +
+    "<div class='result-head'>" +
+      "<div class='ring'><svg width='210' height='210' viewBox='0 0 210 210' aria-hidden='true'>" +
+        "<circle cx='105' cy='105' r='92' stroke='#2a231a' stroke-width='10' fill='none'/>" +
+        "<circle id='ringArc' cx='105' cy='105' r='92' stroke='"+g.hex+"' stroke-width='10' fill='none' stroke-linecap='round' stroke-dasharray='"+C+"' stroke-dashoffset='"+C+"' style='transition:stroke-dashoffset 1s ease'/>" +
+      "</svg><div class='val'><b class='num' id='scoreNum'>0</b><span>מתוך 100</span></div></div>" +
+      "<div><h3 class='grade' style='color:"+g.color+"'>"+g.name+"</h3><p class='grade-sub'>"+g.sub+"</p></div>" +
+    "</div>" +
+    "<div class='result-grid'>" +
+      "<div><h3>לפי תחום</h3>" + catRows.map(function(x){
+          var col = x.p>=80?"var(--good)":x.p>=60?"var(--mid)":x.p>=40?"var(--bad)":"var(--worst)";
+          return "<div class='catbar'><div class='row'><span>"+x.c.name+"</span><span class='num'>"+x.p+"%</span></div>"+
+                 "<div class='track'><i data-w='"+x.p+"' style='background:"+col+"'></i></div></div>";
+        }).join("") + "</div>" +
+      "<div><h3>"+(gaps.length?"מה לתקן, לפי הסדר":"אין פערים בתשובות")+"</h3>"+fixesHtml+"</div>" +
+    "</div>" +
+    "<div class='next-step'><div><h3>הצעד הבא: ביקורת חינמית של המחשבים עצמם</h3>" +
+    "<p>השאלון מראה מה אתה יודע. הביקורת מראה מה באמת קורה במחשבים — עדכונים חסרים, גיבוי שלא רץ, גישה ששכחו לסגור. שולחים את הציון בוואטסאפ, ומיכאל חוזר אליך עם זמן לביקורת ותוכנית. בלי התחייבות.</p></div>" +
+    "<div class='actions'><a class='btn' target='_blank' rel='noopener' href='"+waLink+"'>שלח את הציון בוואטסאפ</a>" +
+    "<a class='btn ghost' href='"+SITE+"'>לכל שירותי ה־IT והמחירים</a>" +
+    "<button class='restart' id='restartBtn' type='button'>לעשות את המבחן מחדש</button></div></div>";
+
+  $("restartBtn").addEventListener("click", function(){
+    answers = new Array(Q.length).fill(null); cur = 0;
+    r.hidden = true; $("intro").hidden = false;
+    $("assessment").scrollIntoView({behavior:"smooth"});
+  });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(function(){
+    $("ringArc").style.strokeDashoffset = C*(1-score/100);
+    Array.prototype.forEach.call(r.querySelectorAll(".track i"), function(el){ el.style.width = el.dataset.w+"%"; });
+  });
+  if (reduced || score===0){ $("scoreNum").textContent = score; }
+  else{
+    var t0 = null;
+    (function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/900, 1);
+      $("scoreNum").textContent = Math.round(score*(1-Math.pow(1-p,3)));
+      if (p<1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  $("assessment").scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"});
+}
+/* ===== Magen command-center simulation (illustrative demo data only) ===== */
+(function(){
+  var names=["הנהלה-01","הנהלה-02","מכירות-01","מכירות-02","מכירות-03","הנהח-01","הנהח-02","שירות-01","שירות-02","מחסן-01","נייד-01","נייד-02"];
+  var base=[94,91,88,84,79,92,86,83,90,76,82,89];
+  var fleet, actions, tick, timer=null, playing=true, speed=1, busy=false, clock=9*60+2;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var events=[
+    [4,"עדכון אבטחה הותקן ואומת",5,"מעודכן"],
+    [9,"נוקו קבצים זמניים, נבדקה בריאות הדיסק",6,"דיסק תקין"],
+    [2,"גיבוי יומי אומת, כולל עותק מוגן",3,"מגובה"],
+    [7,"דרייבר תצוגה עודכן לגרסה יציבה",5,"דרייברים תקינים"],
+    [10,"חיבור מרחוק נבדק, אימות פעיל",4,"גישה מאובטחת"],
+    [5,"סריקת הגנה הסתיימה בלי ממצא",2,"מוגן"],
+    [3,"תוכנות עסקיות עודכנו במחזור מבוקר",5,"מעודכן"],
+    [11,"שחזור ניסיוני של קובץ הצליח",3,"שחזור נבדק"],
+    [6,"חשבון ישן סומן לבדיקת מיכאל",2,"ממתין לפיקוח"],
+    [8,"ביצועים חזרו לטווח הרגיל",3,"תקין"]
+  ];
+  function fmt(){var h=Math.floor(clock/60)%24,m=clock%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+  function render(){
+    $("fleet").innerHTML=fleet.map(function(p){
+      var cls=p.state||(p.score>=85?"":p.score>=70?"warn":"alert");
+      return "<div class='pc "+cls+"'><div class='pc-top'><span class='pc-name'>"+p.name+"</span><span class='pc-dot' aria-hidden='true'></span></div><div class='pc-score num'>"+p.score+"</div><div class='pc-status'>"+p.status+"</div><div class='mini'><i style='width:"+p.score+"%'></i></div></div>";
+    }).join("");
+    var avg=Math.round(fleet.reduce(function(a,p){return a+p.score;},0)/fleet.length);
+    var healthy=fleet.filter(function(p){return p.score>=85 && !p.state;}).length;
+    $("fleetScore").textContent=avg; $("stripScore").textContent=avg;
+    $("healthyCount").textContent=healthy+"/12";
+    $("actionCount").textContent=actions; $("stripActions").textContent=actions;
+    $("fleetGaugeFill").style.width=avg+"%"; $("fleetGauge").setAttribute("aria-valuenow",avg);
+  }
+  function log(text){
+    clock+=3;
+    var li=document.createElement("li");
+    li.innerHTML="<time>"+fmt()+" · הדגמה</time>"+text;
+    var feed=$("feed"); feed.insertBefore(li,feed.firstChild);
+    while(feed.children.length>7) feed.removeChild(feed.lastChild);
+  }
+  function step(){
+    if(busy) return;
+    var e=events[tick%events.length]; tick++;
+    var p=fleet[e[0]]; p.score=Math.min(98,p.score+e[2]); p.status=e[3]; p.state="";
+    actions++; log("<b>"+p.name+":</b> "+e[1]); render();
+  }
+  function schedule(){ clearInterval(timer); if(playing) timer=setInterval(step, 2800/speed); }
+  function reset(){
+    fleet=names.map(function(n,i){return {name:n,score:base[i],status:base[i]>=85?"תקין ומנוטר":"במעקב שוטף",state:""};});
+    actions=0; tick=0; busy=false; clock=9*60+2;
+    $("feed").innerHTML=""; $("incidents").innerHTML="<p style='color:var(--faint);font-size:14px'>אין אירוע פעיל. הפעל אחד מהכפתורים למטה וצפה בתגובה.</p>";
+    document.querySelectorAll(".trigger").forEach(function(b){b.disabled=false;});
+    log("<b>מרכז השליטה:</b> סריקת בוקר של 12 מחשבי דוגמה הסתיימה");
+    log("<b>גיבויים:</b> מצב הגיבוי נבדק בכל הצי");
+    render();
+  }
+  var scenarios={
+    ransomware:{i:3,title:"חשד לפעילות כופרה — מכירות-02",drop:38,steps:["המחשב בודד מהרשת בהדגמה, האירוע הוסלם למיכאל","תהליך חשוד נעצר, קבצים שנגע בהם מופו","עותק גיבוי מוגן אומת לפני כל שחזור","מיכאל אישר תוכנית שחזור ובדיקת גישה"],done:"האירוע נבלם בהדגמה. המחשב נשאר במעקב מוגבר.",final:88},
+    disk:{i:9,title:"דיסק כמעט מלא — מחסן-01",drop:22,steps:["זוהתה מגמת מילוי חריגה לפני עצירת עבודה","קבצים זמניים ויומנים ישנים נוקו בבטחה","תיקיית סריקות גדולה סומנה להחלטת העסק"],done:"נפח פנוי שוחזר והסיבה תועדה.",final:90},
+    driver:{i:7,title:"דרייבר נשבר אחרי עדכון — שירות-01",drop:26,steps:["כשל הדרייבר זוהה ביומן המערכת","נמצאה גרסה יציבה קודמת ותואמת","הדרייבר שוחזר ונבדק אחרי הפעלה מחדש"],done:"המחשב חזר לעבודה, העדכון הבעייתי הוחרג זמנית.",final:91},
+    backup:{i:5,title:"גיבוי לילי נכשל — הנהח-01",drop:24,steps:["הכשל דווח בבוקר, לא ביום השחזור","סיבת הכשל נבדקה: חיבור יעד הגיבוי","הגיבוי הורץ מחדש ושחזור ניסיוני עבר"],done:"גיבוי תקין ואומת, התראה נסגרה.",final:93}
+  };
+  function runScenario(key){
+    if(busy) return; busy=true;
+    document.querySelectorAll(".trigger").forEach(function(b){b.disabled=true;});
+    var s=scenarios[key], p=fleet[s.i];
+    p.score=Math.max(35,p.score-s.drop); p.state="alert"; p.status="אירוע פעיל — בטיפול";
+    $("incidents").innerHTML="<div class='incident' id='activeIncident'><h4>"+s.title+"</h4><p id='incidentText'>זוהה בניטור. הסוכן מתחיל טיפול מבוקר.</p><div class='track'><i id='incidentBar' style='background:var(--copper);width:8%'></i></div></div>";
+    log("<b>אירוע:</b> "+s.title); render();
+    var idx=0;
+    function next(){
+      if(idx<s.steps.length){
+        p.state="working"; p.status=s.steps[idx]; actions++;
+        $("incidentText").textContent=s.steps[idx];
+        $("incidentBar").style.width=Math.round((idx+1)/(s.steps.length+1)*100)+"%";
+        log("<b>"+p.name+":</b> "+s.steps[idx]); idx++; render();
+        setTimeout(next, (reduced?250:1300)/speed);
+      }else{
+        p.score=s.final; p.state=""; p.status="טופל ובמעקב"; actions++;
+        var card=$("activeIncident"); card.classList.add("resolved");
+        $("incidentText").textContent=s.done; $("incidentBar").style.width="100%";
+        log("<b>נסגר:</b> "+s.done); busy=false;
+        document.querySelectorAll(".trigger").forEach(function(b){b.disabled=false;});
+        render();
+      }
+    }
+    setTimeout(next,(reduced?250:900)/speed);
+  }
+  $("playBtn").addEventListener("click",function(){
+    playing=!playing; this.textContent=playing?"השהה":"המשך"; this.setAttribute("aria-pressed",playing); schedule();
+  });
+  function setSpeed(n){speed=n;$("speed1").setAttribute("aria-pressed",n===1);$("speed2").setAttribute("aria-pressed",n===2);schedule();}
+  $("speed1").addEventListener("click",function(){setSpeed(1);});
+  $("speed2").addEventListener("click",function(){setSpeed(2);});
+  $("resetDemo").addEventListener("click",reset);
+  document.querySelectorAll(".trigger").forEach(function(b){b.addEventListener("click",function(){runScenario(b.dataset.incident);});});
+  reset();
+  if(reduced){playing=false;$("playBtn").textContent="המשך";$("playBtn").setAttribute("aria-pressed","false");}
+  schedule();
+})();
+</script>
+</body>
+</html>
